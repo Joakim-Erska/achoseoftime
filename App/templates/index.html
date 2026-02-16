@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Val av tid</title>
+    <script src="/static/script.js" defer></script>
+    <style>
+    body { 
+
+        text-align: center;
+        font-family: Arial; 
+        padding: 40px; 
+        background-color: #644d43;
+        color: white;
+    }
+
+    #infoText { 
+        display: none; 
+        margin-top: 20px; 
+    }
+
+    #timeButtons { 
+        display: none; 
+        margin-top: 20px; 
+        text-align: center;
+    }
+
+    button { 
+        padding: 10px; 
+        margin: 5px; 
+        background-color: #462d75;
+        border: none;
+        color: black;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #ffa726;
+    }
+
+    /* 🔥 Långsam fade + mer uttoning + glow */
+@keyframes fadeInOut {
+    0%   { opacity: 1;   filter: drop-shadow(0 0 6px #ffffff); }
+    50%  { opacity: 0.15; filter: drop-shadow(0 0 18px #ffffff); }
+    100% { opacity: 1;   filter: drop-shadow(0 0 6px #ffffff); }
+}
+
+.fade-image {
+    animation: fadeInOut 5s ease-in-out infinite; /* Långsammare */
+}
+.glow-text {
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 12px #ffffff,
+        0 0 18px #ffffff;
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%   { text-shadow: 0 0 6px #ffffff; }
+    50%  { text-shadow: 0 0 20px #ffffff; }
+    100% { text-shadow: 0 0 6px #ffffff; }
+}
+
+</style>
+
+
+</head>
+<body> 
+    
+<h1>Hej Hej här kommer en liten kul grej!</h1>
+
+<img src="https://as2.ftcdn.net/v2/jpg/17/48/40/75/1000_F_1748407598_drnLSsEuyk5Ntgwrs9ZutCfZSgrlOeND.jpg"
+     alt="Texas"
+     class="fade-image"
+     style="width:300px; margin-top:20px;">
+
+
+
+<p id="infoText">Du ska nu få några förslag. Ditt namn tack...</p>
+
+<div id="nameSection">
+    <input id="nameInput" placeholder="name">
+    <button onclick="validateName()">Fortsätt</button>
+    <p id="nameError" style="color:rgb(17, 13, 13);"></p>
+</div>
+<h2 id="afterNameText" class="glow-text" style="display:none; margin-top:20px;">
+    Grymt! Välj en tid som passar dig bäst:
+</h2>
+
+
+<div id="timeButtons">
+    <h3>Vilken tid vill du käka, 17:30 kanske blir tight?:</h3>
+    <button onclick="chooseTime('17:30')">17:30</button>
+    <button onclick="chooseTime('18:45')">18:45</button>
+    <button onclick="chooseTime('19:00')">19:00</button>
+    <button onclick="chooseTime('19:15')">19:15</button>
+</div>
+
+</body>
+</html>
+
